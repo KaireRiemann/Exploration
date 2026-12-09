@@ -1,25 +1,21 @@
-# GVP-MREP 上游基线
+# Diff_Exploration 上游来源
 
-- 仓库：<https://github.com/NKU-MobFly-Robotics/GVP-MREP>
-- 获取日期：2026-12-09。
-- 上游分支：`main`。
+- 来源：<https://github.com/NKU-MobFly-Robotics/GVP-MREP>
+- 获取日期：2026-12-09；上游分支：`main`。
 - 基线 commit：`f5865b9c9c39e9d85095555f3e04b4fa349fce40`。
-- 源码位置：`src/GVP-MREP/`。
-- 上游 README 和 LICENSE 均原样保留。
+- 当前源码位置：`src/Diff_Exploration/`。
+- 原始 LICENSE 保留在源码目录；原始 README 完整保存于 `docs/upstream/GVP-MREP.README.md`。
 
-## 导入方式
+最初克隆至 `src/GVP-MREP`，随后按项目命名要求更名为 `src/Diff_Exploration`。嵌套克隆的 Git 元数据保存在本机 `.git/upstream-clones/GVP-MREP`，完整上游历史同时保存为外层仓库的 `upstream/main` 引用。这些 `.git` 内资料不随代码推送。
 
-先将用户远程 Exploration 仓库克隆为工作空间根目录，保留其现有 `main` 历史和 LICENSE，再将 GVP-MREP 克隆至 `src/GVP-MREP`。
+外层 `origin` 指向用户 Exploration 仓库，`upstream` 用于获取原项目更新。上游根目录对应本项目 `src/Diff_Exploration`，不能直接合并到工作空间根目录。
 
-为了让后续修改都由外层仓库跟踪，嵌套克隆的 Git 元数据移入本地 `.git/upstream-clones/GVP-MREP`；源码不作改动。完整上游历史同时保存为外层仓库的 `upstream/main` 引用。本地元数据属于 `.git`，不会随代码推送。
-
-外层 `origin` 始终指向用户仓库；`upstream` 用于查看和获取原项目更新。不要直接将 `upstream/main` 合并进工作空间根目录：上游根目录在本项目中对应 `src/GVP-MREP`，更新时必须保留该路径映射。
-
-可检查原始上游内容：
+本阶段原始文件中只替换项目 README，其余上游文件保持原样；新增 `bringup/` 提供 Diff_Exploration 启动入口。原版算法、消息定义、内部包名和参数文件均保留。外部 RotorS 环境兼容变动单独保存为补丁。
 
 ```bash
 git log upstream/main --oneline -5
-git show upstream/main:README.md
+git show f5865b9c9c39e9d85095555f3e04b4fa349fce40:README.md
+python3 scripts/check_upstream.py
 ```
 
-本次仅建立本地源码基线，未向任何远程仓库推送。
+未向远程推送。

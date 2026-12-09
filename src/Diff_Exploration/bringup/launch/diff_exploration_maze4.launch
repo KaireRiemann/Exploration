@@ -1,0 +1,21 @@
+<launch>
+  <arg name="gui" default="true"/>
+  <arg name="autostart" default="true"/>
+  <arg name="data_dir" default="/root/ws/Exploration/results/Diff_Exploration/maze4"/>
+
+  <!-- Preserve original scenario, models, controller, planner and parameter files. -->
+  <include file="$(find murder_swarm)/launch/murder_swarm_maze4.launch">
+    <arg name="gui" value="$(arg gui)"/>
+  </include>
+
+  <!-- Use the upstream topic-triggered takeoff branch; avoid its null auto-takeoff message. -->
+  <param name="/traj_exc_node1/Exp/AutoTakeoff" value="false"/>
+  <param name="/traj_exc_node2/Exp/AutoTakeoff" value="false"/>
+  <param name="/traj_exc_node3/Exp/AutoTakeoff" value="false"/>
+  <param name="/murder_1/Computation/dir" value="$(arg data_dir)"/>
+  <param name="/murder_2/Computation/dir" value="$(arg data_dir)"/>
+  <param name="/murder_3/Computation/dir" value="$(arg data_dir)"/>
+  <param name="/ground_node/Computation/dir" value="$(arg data_dir)"/>
+
+  <node if="$(arg autostart)" pkg="diff_exploration" type="start_when_ready.py" name="diff_exploration_start" output="screen"/>
+</launch>

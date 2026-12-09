@@ -7,6 +7,8 @@
 /.catkin_tools/
 /.catkin_workspace
 /src/CMakeLists.txt
+/deps/
+/src/dependencies/
 
 # Local editor and Python cache files.
 /.vscode/

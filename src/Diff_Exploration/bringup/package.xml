@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>diff_exploration</name>
+  <version>0.1.0</version>
+  <description>Diff_Exploration launch entry points for the unmodified upstream swarm algorithms.</description>
+  <maintainer email="guokaichen@stu.cdut.edu.cn">KaireRiemann</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <exec_depend>murder_swarm</exec_depend>
+  <exec_depend>rotors_gazebo</exec_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+</package>

@@ -59,25 +59,6 @@ docker exec -it ros1_noetic bash -lc 'source /root/ws/Exploration/devel/setup.ba
 
 运行结束后绘图：`python3 scripts/plot_marsim.py`，结果为 `results/marsim_trajectories.png` / `.svg`。
 
-## Noetic 兼容处理
 
-1. RotorS 旧 xacro 路径改为 PATH 中的 `xacro`，补丁在 `patches/rotors-noetic-xacro.patch`。
-2. 关闭本次仿真不使用的 MAVLink/HIL 可选接口构建，避开旧 RotorS 与当前 MAVROS/MAVLink 头文件冲突；不卸载已有 MAVROS/MAVLink。
-3. 新增 launch 包覆盖轨迹执行节点的 `Exp/AutoTakeoff=false`，走已有 `/takeoff` 消息接口，避开原版自动起飞分支的空指针；不修改探索源码。
-4. 覆盖原作者机器上的统计输出路径，其余场景参数保留。
-5. 容器旧版 Git 对宿主机挂载目录要求 `safe.directory`；依赖脚本仅为锁定文件中的具体依赖目录添加容器级信任条目，不修改 Git 身份配置。
-
-依赖检查使用 `rosdep check`。上游 `multiDTG` 包名会产生规范警告，暂保留原名。
-
-实际编译和三机探索完成记录见 [原版基线验收报告](docs/baseline_validation.md)。
-
-## Git 与历史
-
-- origin：<https://github.com/KaireRiemann/Exploration.git>
-- upstream：<https://github.com/NKU-MobFly-Robotics/GVP-MREP.git>
-- local user.name：`KaireRiemann`
-- local user.email：`guokaichen@stu.cdut.edu.cn`
-
-源码由外层 Git 直接管理，不是 submodule；依赖按锁定文件重建，不纳入提交。来源见 [UPSTREAM.md](UPSTREAM.md)，原始说明见 [上游 README](docs/upstream/GVP-MREP.README.md)。
 
 此前自研版本完整归档于 `/home/diffbot/ros1_ws/Exploration_initial_20261209`，含完整性清单。其旧编译产物含旧路径，重跑时应单独重新配置构建环境。

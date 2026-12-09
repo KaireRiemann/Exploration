@@ -1,0 +1,44 @@
+diff --git a/src/Diff_Exploration/Trajectory/traj_exc/src/traj_exc_node.cpp b/src/Diff_Exploration/Trajectory/traj_exc/src/traj_exc_node.cpp
+index 7590e20..5275332 100644
+--- a/src/Diff_Exploration/Trajectory/traj_exc/src/traj_exc_node.cpp
++++ b/src/Diff_Exploration/Trajectory/traj_exc/src/traj_exc_node.cpp
+@@ -20,6 +20,8 @@
+ ros::Publisher control_pub_, show_pub_, trigger_pub_;
+ ros::Subscriber traj_sub_;
+ ros::Subscriber takeoff_sub_;
++ros::Subscriber odom_sub_;
++bool start_in_hover_ = false;
+ int traj_state_;
+ Trajectory<5> traj_;  
+ Eigen::Vector3d recover_pt_;
+@@ -39,6 +41,14 @@ void Showcmd(Eigen::Vector3d pos, double yaw);
+ bool TryUpdateTraj();
+ 
+ void Takeoff(const std_msgs::EmptyPtr &msg){
++    // The ideal MARSIM vehicle is initialized at its hover pose.  Do not replay
++    // the RotorS ground-to-air sequence (which would teleport it to z=0).
++    if(start_in_hover_){
++        ready_ = true;
++        trigger_pub_.publish(*msg);
++        takeoff_sub_.shutdown();
++        return;
++    }
+     trajectory_msgs::MultiDOFJointTrajectoryPoint trajectory_point_msg;
+     mav_msgs::EigenTrajectoryPoint trajectory_point;
+     trajectory_point.position_W.x() = takeoff_pos_(0);
+@@ -311,6 +321,8 @@ int main(int argc, char** argv){
+     run_timer_ = nh.createTimer(ros::Duration(0.033), &RunCallback);
+     trigger_pub_ = nh.advertise<std_msgs::Empty>("/start_trigger", 5);
+     nh_private.param(ns + "/Exp/AutoTakeoff", auto_takeoff, false);
++    nh_private.param(ns + "/Exp/start_in_hover", start_in_hover_, false);
++    if(start_in_hover_) odom_sub_ = nh.subscribe("/odom", 1, &OdomCallback);
+     nh_private.param(ns + "/Exp/takeoff_x", takeoff_pos_(0), 0.0);
+     nh_private.param(ns + "/Exp/takeoff_y", takeoff_pos_(1), 0.0);
+     nh_private.param(ns + "/Exp/takeoff_z", takeoff_pos_(2), 1.0);
+@@ -329,4 +341,4 @@ int main(int argc, char** argv){
+     }
+     ros::spin();
+     return 0;
+-}
+\ No newline at end of file
++}

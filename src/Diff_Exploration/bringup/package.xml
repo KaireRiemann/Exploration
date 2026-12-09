@@ -12,4 +12,8 @@
   <exec_depend>std_msgs</exec_depend>
   <exec_depend>nav_msgs</exec_depend>
   <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>trajectory_msgs</exec_depend>
+  <exec_depend>quadrotor_msgs</exec_depend>
+  <exec_depend>perfect_drone_sim</exec_depend>
+  <exec_depend>traj_exc</exec_depend>
 </package>

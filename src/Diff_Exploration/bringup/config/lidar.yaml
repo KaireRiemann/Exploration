@@ -1,0 +1,18 @@
+# Use the existing 360-degree LiDAR branch.  Units of frontier angles: radians.
+Frontier/sensor_type: Livox
+Frontier/FOV_hor_num: 35
+Frontier/FOV_ver_num: 10
+Frontier/livox_ver_low: -0.1221730476
+Frontier/livox_ver_up: 0.9075712110
+block_map/depth: false
+block_map/sensor_max_range: 5.0
+block_map/CamtoBody_Quater_x: 0.0
+block_map/CamtoBody_Quater_y: 0.0
+block_map/CamtoBody_Quater_z: 0.0
+block_map/CamtoBody_Quater_w: 1.0
+block_map/CamtoBody_x: 0.0
+block_map/CamtoBody_y: 0.0
+block_map/CamtoBody_z: 0.0
+block_map/show_freq: 2.0
+Exp/AutoTakeoff: false
+Exp/start_in_hover: true

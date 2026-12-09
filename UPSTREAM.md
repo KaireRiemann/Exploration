@@ -10,7 +10,9 @@
 
 外层 `origin` 指向用户 Exploration 仓库，`upstream` 用于获取原项目更新。上游根目录对应本项目 `src/Diff_Exploration`，不能直接合并到工作空间根目录。
 
-本阶段原始文件中只替换项目 README，其余上游文件保持原样；新增 `bringup/` 提供 Diff_Exploration 启动入口。原版算法、消息定义、内部包名和参数文件均保留。外部 RotorS 环境兼容变动单独保存为补丁。
+原版 Gazebo 验收快照为本地 commit `127cba7`，该快照的 239 个上游文件完整保留（原始 README 单独归档）。
+
+雷达迁移阶段增加 `Simulation/`、`bringup/` 和独立雷达配置。原版执行器 `Trajectory/traj_exc/src/traj_exc_node.cpp` 增加默认关闭的悬停启动模式及其里程计订阅，补丁记录在 `patches/upstream-marsim-hover.patch`；其余 238 个上游文件仍逐字节一致。建图、前沿、集群分区、任务分配、MINCO 源码和原 YAML 文件均保留。外部 RotorS 环境兼容变动单独保存为补丁。MARSIM 来源与迁移边界见 `docs/marsim_design.md`。
 
 ```bash
 git log upstream/main --oneline -5

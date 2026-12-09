@@ -1,0 +1,73 @@
+<launch>
+  <arg name="sim_config" default="$(find diff_exploration)/config/marsim_mid360.yaml" />
+  <arg name="data_dir" default="/root/ws/Exploration/results/Diff_Exploration/marsim/maze4" />
+  <arg name="max_vel" default="1.5" />
+  <arg name="drone_num" default="3" />
+  <arg name="id" />
+  <arg name="init_x" default="0" />
+  <arg name="init_y" />
+  <arg name="init_z" default="1" />
+  <arg name="world" value="maze4" />
+  <node name="murder_$(arg id)" pkg="murder_swarm" type="murder_swarm_node" output="log">
+    <rosparam command="load" file="$(find block_map)/color/Paranoid.yaml" />
+    <rosparam command="load" file="$(find murder_swarm)/resource/murder_$(arg world).yaml" />
+    <rosparam command="load" file="$(find block_map)/color/color_id.yaml" />
+    <rosparam command="load" file="$(find diff_exploration)/config/lidar.yaml" />
+    <param name="Exp/UAV_id" value="$(arg id)" type="int" />
+    <param name="Exp/drone_num" value="$(arg drone_num)" type="int" />
+    <param name="Exp/takeoff_x" value="$(arg init_x)" />
+    <param name="Exp/takeoff_y" value="$(arg init_y)" />
+    <param name="Exp/takeoff_z" value="$(arg init_z)" />
+    <remap from="/pointcloud" to="/drone_$(arg id)/cloud" />
+    <remap from="/odom" to="/drone_$(arg id)/odom" />
+    <remap from="/vi_odom" to="/drone_$(arg id)/odom" />
+    <remap from="/Murder/Traj" to="/Murder/Traj$(arg id)" />
+    <remap from="/Murder/Show" to="/Murder/Show$(arg id)" />
+    <remap from="/drone_$(arg id)/pose_send" to="/Communication/pose_send" />
+    <remap from="/drone_$(arg id)/DTG_send" to="/Communication/DTG_send" />
+    <remap from="/drone_$(arg id)/traj_send" to="/Communication/traj_send" />
+    <remap from="/drone_$(arg id)/job_send" to="/Communication/job_send" />
+    <remap from="/drone_$(arg id)/state_send" to="/Communication/state_send" />
+    <remap from="/drone_$(arg id)/DTGAns_send" to="/Communication/DTGAns_send" />
+    <remap from="/drone_$(arg id)/map_send" to="/Communication/map_send" />
+    <remap from="/drone_$(arg id)/pose_rec" to="/Communication/pose_rec" />
+    <remap from="/drone_$(arg id)/DTG_rec" to="/Communication/DTG_rec" />
+    <remap from="/drone_$(arg id)/traj_rec" to="/Communication/traj_rec" />
+    <remap from="/drone_$(arg id)/job_rec" to="/Communication/job_rec" />
+    <remap from="/drone_$(arg id)/state_rec" to="/Communication/state_rec" />
+    <remap from="/drone_$(arg id)/DTGAns_rec" to="/Communication/DTGAns_rec" />
+    <remap from="/drone_$(arg id)/map_rec" to="/Communication/map_rec" />
+    <remap from="/drone_$(arg id)/mapreq_rec" to="/Communication/mapreq_rec" />
+    <param name="opt/MaxVel" value="$(arg max_vel)" />
+    <param name="Computation/dir" value="$(arg data_dir)" />
+  </node>
+  <node name="traj_exc_node$(arg id)" pkg="traj_exc" type="traj_exc_node" output="log">
+    <rosparam command="load" file="$(find murder_swarm)/resource/murder_$(arg world).yaml" />
+    <rosparam command="load" file="$(find diff_exploration)/config/lidar.yaml" />
+    <remap from="/odom" to="/drone_$(arg id)/odom" />
+    <remap from="/trajectory_cmd" to="/Murder/Traj$(arg id)" />
+    <remap from="/command/trajectory" to="/drone_$(arg id)/sampled_trajectory" />
+    <param name="Exp/takeoff_x" value="$(arg init_x)" />
+    <param name="Exp/takeoff_y" value="$(arg init_y)" />
+    <param name="Exp/takeoff_z" value="$(arg init_z)" />
+    <param name="opt/MaxVel" value="$(arg max_vel)" />
+    <param name="Computation/dir" value="$(arg data_dir)" />
+    <remap from="/takeoff" to="/diff_exploration/start" />
+  </node>
+  <node pkg="perfect_drone_sim" type="perfect_drone" name="perfect_drone" ns="drone_$(arg id)" output="log" required="true">
+    <param name="config_path" value="$(arg sim_config)" />
+    <param name="init_x" value="$(arg init_x)" />
+    <param name="init_y" value="$(arg init_y)" />
+    <param name="init_z" value="$(arg init_z)" />
+    <param name="robot_frame_id" value="drone_$(arg id)/body" />
+    <remap from="/position_command" to="/drone_$(arg id)/position_command" />
+    <remap from="/odometry" to="/drone_$(arg id)/odom" />
+    <remap from="/pose" to="/drone_$(arg id)/pose" />
+    <remap from="/lidar_points" to="/drone_$(arg id)/cloud" />
+    <remap from="/global_cloud" to="/drone_$(arg id)/global_cloud" />
+  </node>
+  <node pkg="diff_exploration" type="marsim_command_adapter.py" name="diff_command_$(arg id)" output="log" required="true">
+    <remap from="/diff_command_$(arg id)/trajectory" to="/drone_$(arg id)/sampled_trajectory" />
+    <remap from="/diff_command_$(arg id)/position_command" to="/drone_$(arg id)/position_command" />
+  </node>
+</launch>

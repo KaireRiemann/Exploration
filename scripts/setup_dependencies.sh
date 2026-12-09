@@ -11,7 +11,8 @@ apt-get install -y --no-install-recommends \
   ros-noetic-joy ros-noetic-octomap-ros python3-wstool python3-catkin-tools \
   protobuf-compiler libgoogle-glog-dev libgflags-dev ros-noetic-control-toolbox \
   ros-noetic-mavros libzmqpp-dev ros-noetic-gazebo-ros-pkgs libgazebo11-dev \
-  ros-noetic-xacro ros-noetic-cv-bridge ros-noetic-pcl-ros ros-noetic-rviz mesa-utils
+  ros-noetic-xacro ros-noetic-cv-bridge ros-noetic-pcl-ros ros-noetic-rviz mesa-utils \
+  ros-noetic-rosfmt libglew-dev libglfw3-dev libyaml-cpp-dev python3-numpy
 python3 "$TASK_ROOT/scripts/fetch_dependencies.py"
 set +u
 source /opt/ros/noetic/setup.bash

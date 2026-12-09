@@ -1,0 +1,23 @@
+pcd_path: ../maps/maze4.pcd
+mesh_resource: ''
+cmd_topic: /position_command
+odom_topic: /odometry
+pose_topic: /pose
+local_pc_topic: /lidar_points
+global_pc_topic: /global_cloud
+robot_frame_id: perfect_drone
+init_position: {x: 0.0, y: 0.0, z: 1.0}
+init_yaw: 0.0
+lidar_pitch: 0.0
+is_360lidar: true
+polar_resolution: 0.2
+downsample_res: 0.05
+vertical_fov: 120.0
+sensing_blind: 0.1
+sensing_horizon: 5.0
+sensing_rate: 10
+print_time_consumption: false
+lidar_type: 3
+depth_image_en: false
+# No-return rays are emitted at 2*horizon and become free-space rays in BlockMap.
+inf_point_en: true

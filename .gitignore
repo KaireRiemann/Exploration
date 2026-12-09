@@ -9,6 +9,7 @@
 /src/CMakeLists.txt
 /deps/
 /src/dependencies/
+/src/Diff_Exploration/bringup/maps/*.pcd
 
 # Local editor and Python cache files.
 /.vscode/

@@ -1,0 +1,38 @@
+<launch>
+  <arg name="rviz" default="true" />
+  <arg name="autostart" default="true" />
+  <arg name="max_vel" default="1.5" />
+  <arg name="data_dir" default="/root/ws/Exploration/results/Diff_Exploration/marsim/maze4" />
+  <param name="/use_sim_time" value="false" />
+  <include file="$(find swarm_exp_bridge)/launch/local_tcp.launch">
+    <arg name="sim_id" value="1" />
+    <arg name="sim_num" value="3" />
+  </include>
+  <include file="$(find murder_swarm)/launch/murder_ground_demo.launch">
+    <arg name="id" value="0" />
+    <arg name="world" value="maze4" />
+    <arg name="drone_num" value="3" />
+  </include>
+  <rosparam command="load" file="$(find diff_exploration)/config/lidar.yaml" ns="ground_node" />
+  <param name="/ground_node/Computation/dir" value="$(arg data_dir)" />
+  <include file="$(find diff_exploration)/launch/marsim_single.launch">
+    <arg name="id" value="1" />
+    <arg name="init_y" value="0" />
+    <arg name="max_vel" value="$(arg max_vel)" />
+    <arg name="data_dir" value="$(arg data_dir)" />
+  </include>
+  <include file="$(find diff_exploration)/launch/marsim_single.launch">
+    <arg name="id" value="2" />
+    <arg name="init_y" value="1.5" />
+    <arg name="max_vel" value="$(arg max_vel)" />
+    <arg name="data_dir" value="$(arg data_dir)" />
+  </include>
+  <include file="$(find diff_exploration)/launch/marsim_single.launch">
+    <arg name="id" value="3" />
+    <arg name="init_y" value="-1.5" />
+    <arg name="max_vel" value="$(arg max_vel)" />
+    <arg name="data_dir" value="$(arg data_dir)" />
+  </include>
+  <node if="$(arg autostart)" pkg="diff_exploration" type="start_marsim.py" name="diff_exploration_marsim_start" output="screen" />
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="diff_exploration_view" args="-d $(find diff_exploration)/rviz/marsim.rviz" output="log" />
+</launch>

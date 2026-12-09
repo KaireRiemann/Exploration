@@ -1,0 +1,66 @@
+[New LWP 1309108]
+[New LWP 1309110]
+[New LWP 1309111]
+[New LWP 1309113]
+[New LWP 1309115]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+0x00007400741e1f8b in void Eigen::internal::outer_product_selector_run<Eigen::Block<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> >, -1, -1, false>, Eigen::Block<Eigen::Block<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> >, -1, 1, true>, -1, 1, false>, Eigen::Block<Eigen::Block<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> >, 1, -1, false>, 1, -1, false>, Eigen::internal::generic_product_impl<Eigen::Block<Eigen::Block<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> >, -1, 1, true>, -1, 1, false>, Eigen::Block<Eigen::Block<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> >, 1, -1, false>, 1, -1, false>, Eigen::DenseShape, Eigen::DenseShape, 5>::sub>(Eigen::Block<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> >, -1, -1, false>&, Eigen::Block<Eigen::Block<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> >, -1, 1, true>, -1, 1, false> const&, Eigen::Block<Eigen::Block<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> >, 1, -1, false>, 1, -1, false> const&, Eigen::internal::generic_product_impl<Eigen::Block<Eigen::Block<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> >, -1, 1, true>, -1, 1, false>, Eigen::Block<Eigen::Block<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> >, 1, -1, false>, 1, -1, false>, Eigen::DenseShape, Eigen::DenseShape, 5>::sub const&, Eigen::internal::false_type const&) () from /root/ws/Exploration/devel/lib/libyaw_planner.so
+
+Thread 6 (Thread 0x7400633a1700 (LWP 1309115)):
+#0  futex_abstimed_wait_cancelable (private=<optimized out>, abstime=0x74006339fee0, clockid=<optimized out>, expected=0, futex_word=0x740074f438d0 <ros::TimerManager<ros::Time, ros::Duration, ros::TimerEvent>::global()::global+144>) at ../sysdeps/nptl/futex-internal.h:320
+#1  __pthread_cond_wait_common (abstime=0x74006339fee0, clockid=<optimized out>, mutex=0x740074f43880 <ros::TimerManager<ros::Time, ros::Duration, ros::TimerEvent>::global()::global+64>, cond=0x740074f438a8 <ros::TimerManager<ros::Time, ros::Duration, ros::TimerEvent>::global()::global+104>) at pthread_cond_wait.c:520
+#2  __pthread_cond_timedwait (cond=0x740074f438a8 <ros::TimerManager<ros::Time, ros::Duration, ros::TimerEvent>::global()::global+104>, mutex=0x740074f43880 <ros::TimerManager<ros::Time, ros::Duration, ros::TimerEvent>::global()::global+64>, abstime=0x74006339fee0) at pthread_cond_wait.c:665
+#3  0x0000740074e73566 in boost::condition_variable::do_wait_until(boost::unique_lock<boost::mutex>&, boost::detail::mono_platform_timepoint const&) () from /opt/ros/noetic/lib/libroscpp.so
+#4  0x0000740074e75115 in ros::TimerManager<ros::Time, ros::Duration, ros::TimerEvent>::threadFunc() () from /opt/ros/noetic/lib/libroscpp.so
+#5  0x00007400747e843b in ?? () from /lib/x86_64-linux-gnu/libboost_thread.so.1.71.0
+#6  0x0000740074d3e609 in start_thread (arg=<optimized out>) at pthread_create.c:477
+#7  0x00007400749eb353 in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:95
+
+Thread 5 (Thread 0x740063ba2700 (LWP 1309113)):
+#0  futex_abstimed_wait_cancelable (private=<optimized out>, abstime=0x740063ba0ea0, clockid=<optimized out>, expected=0, futex_word=0x60d78ca1ad08) at ../sysdeps/nptl/futex-internal.h:320
+#1  __pthread_cond_wait_common (abstime=0x740063ba0ea0, clockid=<optimized out>, mutex=0x60d78ca1acb8, cond=0x60d78ca1ace0) at pthread_cond_wait.c:520
+#2  __pthread_cond_timedwait (cond=0x60d78ca1ace0, mutex=0x60d78ca1acb8, abstime=0x740063ba0ea0) at pthread_cond_wait.c:665
+#3  0x0000740074e9b09f in ros::CallbackQueue::callAvailable(ros::WallDuration) () from /opt/ros/noetic/lib/libroscpp.so
+#4  0x0000740074ed63af in ros::internalCallbackQueueThreadFunc() () from /opt/ros/noetic/lib/libroscpp.so
+#5  0x00007400747e843b in ?? () from /lib/x86_64-linux-gnu/libboost_thread.so.1.71.0
+#6  0x0000740074d3e609 in start_thread (arg=<optimized out>) at pthread_create.c:477
+#7  0x00007400749eb353 in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:95
+
+Thread 4 (Thread 0x7400643a3700 (LWP 1309111)):
+#0  futex_wait_cancelable (private=<optimized out>, expected=0, futex_word=0x60d78ca17d8c) at ../sysdeps/nptl/futex-internal.h:183
+#1  __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x60d78ca17d38, cond=0x60d78ca17d60) at pthread_cond_wait.c:508
+#2  __pthread_cond_wait (cond=0x60d78ca17d60, mutex=0x60d78ca17d38) at pthread_cond_wait.c:647
+#3  0x0000740074ed3b87 in ros::ROSOutAppender::logThread() () from /opt/ros/noetic/lib/libroscpp.so
+#4  0x00007400747e843b in ?? () from /lib/x86_64-linux-gnu/libboost_thread.so.1.71.0
+#5  0x0000740074d3e609 in start_thread (arg=<optimized out>) at pthread_create.c:477
+#6  0x00007400749eb353 in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:95
+
+Thread 3 (Thread 0x740064ba4700 (LWP 1309110)):
+#0  0x00007400749debbf in __GI___poll (fds=0x74005c00f180, nfds=2, timeout=100) at ../sysdeps/unix/sysv/linux/poll.c:29
+#1  0x000074007484f46c in XmlRpc::XmlRpcDispatch::work(double) () from /opt/ros/noetic/lib/libxmlrpcpp.so
+#2  0x0000740074e6c1aa in ros::XMLRPCManager::serverThreadFunc() () from /opt/ros/noetic/lib/libroscpp.so
+#3  0x00007400747e843b in ?? () from /lib/x86_64-linux-gnu/libboost_thread.so.1.71.0
+#4  0x0000740074d3e609 in start_thread (arg=<optimized out>) at pthread_create.c:477
+#5  0x00007400749eb353 in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:95
+
+Thread 2 (Thread 0x7400653a5700 (LWP 1309108)):
+#0  0x00007400749eb68e in epoll_wait (epfd=4, events=0x7400653a3b90, maxevents=25, timeout=100) at ../sysdeps/unix/sysv/linux/epoll_wait.c:30
+#1  0x0000740074e788d8 in ros::poll_sockets(int, pollfd*, unsigned long, int) () from /opt/ros/noetic/lib/libroscpp.so
+#2  0x0000740074ef425c in ros::PollSet::update(int) () from /opt/ros/noetic/lib/libroscpp.so
+#3  0x0000740074e8605d in ros::PollManager::threadFunc() () from /opt/ros/noetic/lib/libroscpp.so
+#4  0x00007400747e843b in ?? () from /lib/x86_64-linux-gnu/libboost_thread.so.1.71.0
+#5  0x0000740074d3e609 in start_thread (arg=<optimized out>) at pthread_create.c:477
+#6  0x00007400749eb353 in clone () at ../sysdeps/unix/sysv/linux/x86_64/clone.S:95
+
+Thread 1 (Thread 0x740065419640 (LWP 1309061)):
+#0  0x00007400741e1f8b in void Eigen::internal::outer_product_selector_run<Eigen::Block<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> >, -1, -1, false>, Eigen::Block<Eigen::Block<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> >, -1, 1, true>, -1, 1, false>, Eigen::Block<Eigen::Block<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> >, 1, -1, false>, 1, -1, false>, Eigen::internal::generic_product_impl<Eigen::Block<Eigen::Block<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> >, -1, 1, true>, -1, 1, false>, Eigen::Block<Eigen::Block<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> >, 1, -1, false>, 1, -1, false>, Eigen::DenseShape, Eigen::DenseShape, 5>::sub>(Eigen::Block<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> >, -1, -1, false>&, Eigen::Block<Eigen::Block<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> >, -1, 1, true>, -1, 1, false> const&, Eigen::Block<Eigen::Block<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> >, 1, -1, false>, 1, -1, false> const&, Eigen::internal::generic_product_impl<Eigen::Block<Eigen::Block<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> >, -1, 1, true>, -1, 1, false>, Eigen::Block<Eigen::Block<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> >, 1, -1, false>, 1, -1, false>, Eigen::DenseShape, Eigen::DenseShape, 5>::sub const&, Eigen::internal::false_type const&) () from /root/ws/Exploration/devel/lib/libyaw_planner.so
+#1  0x00007400741e2930 in Eigen::FullPivLU<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> > >::computeInPlace() () from /root/ws/Exploration/devel/lib/libyaw_planner.so
+#2  0x00007400741e3221 in Eigen::FullPivLU<Eigen::Ref<Eigen::Matrix<double, -1, -1, 0, -1, -1>, 0, Eigen::OuterStride<-1> > >::FullPivLU<Eigen::Matrix<double, -1, -1, 0, -1, -1> >(Eigen::EigenBase<Eigen::Matrix<double, -1, -1, 0, -1, -1> >&) () from /root/ws/Exploration/devel/lib/libyaw_planner.so
+#3  0x00007400741e0887 in YawPlanner::Plan(Eigen::Matrix<double, -1, 1, 0, -1, 1> const&, Eigen::Matrix<double, -1, 1, 0, -1, 1>&, double const&, double const&, double const&, double const&) () from /root/ws/Exploration/devel/lib/libyaw_planner.so
+#4  0x00007400745ce79b in Murder::PlanYaw(double const&, double const&, double const&, double const&, double const&, double const&, Eigen::Matrix<double, 3, 1, 0, 3, 1> const&, bool) () from /root/ws/Exploration/devel/lib/libmurder_swarm.so
+#5  0x00007400745d2b34 in Murder::TrajPlanB(Eigen::Matrix<double, 3, 1, 0, 3, 1> const&, Eigen::Matrix<double, 3, 1, 0, 3, 1> const&, Eigen::Matrix<double, 3, 1, 0, 3, 1> const&, Eigen::Matrix<double, 3, 1, 0, 3, 1> const&, Eigen::Matrix<double, 3, 1, 0, 3, 1> const&, Eigen::Matrix<double, 3, 1, 0, 3, 1> const&, double const&, double const&, double const&, double const&, double const&, double const&, Eigen::Matrix<double, 3, 1, 0, 3, 1> const&, double const&) () from /root/ws/Exploration/devel/lib/libmurder_swarm.so
+#6  0x00007400745d4d8a in Murder::LocalPlan() () from /root/ws/Exploration/devel/lib/libmurder_swarm.so
+#7  0x0000740074cc8c59 in MurderFSM::FSMCallback(ros::TimerEvent const&) () from /root/ws/Exploration/devel/lib/libmurder_swarm_fsm.so
+#8  0x0000740074e778a8 in ros::TimerManager<ros::Time, ros::Duration, ros::TimerEvent>::TimerQueueCallback::call() () from /opt/ros/noetic/lib/libroscpp.so
+[Inferior 1 (process 1309061) detached]

@@ -1,0 +1,92 @@
+{
+  "passed": false,
+  "elapsed_s": 279.4686645490583,
+  "mission": {
+    "start_elapsed_s": 7.962202979018912,
+    "all_finish_elapsed_s": null
+  },
+  "robots": {
+    "1": {
+      "odom_messages": 27847,
+      "cloud_messages": 2785,
+      "empty_clouds": 0,
+      "wrong_cloud_frames": 0,
+      "trajectories": 83,
+      "commands": 8497,
+      "points_min": 9836,
+      "points_max": 11632,
+      "path_m": 69.41365271652735,
+      "max_speed_mps": 1.5000000000000002,
+      "max_command_step_m": 0.04958200822262047,
+      "position": [
+        -5.950000584178829,
+        2.45000038499172,
+        1.7499999687625363
+      ],
+      "finish_received": false,
+      "min_wall_center_distance_m": 0.36735697923801636,
+      "samples_inside_wall": 0,
+      "cloud_rate_hz": 9.999999791041192,
+      "max_cloud_gap_s": 0.10008716583251953
+    },
+    "2": {
+      "odom_messages": 27840,
+      "cloud_messages": 2784,
+      "empty_clouds": 0,
+      "wrong_cloud_frames": 0,
+      "trajectories": 203,
+      "commands": 8486,
+      "points_min": 9870,
+      "points_max": 11603,
+      "path_m": 184.49263950937674,
+      "max_speed_mps": 1.5000000000000004,
+      "max_command_step_m": 0.049639866694678514,
+      "position": [
+        -7.350000331777687,
+        -5.249999631539051,
+        1.0500003462143392
+      ],
+      "finish_received": false,
+      "min_wall_center_distance_m": 0.38450192009859674,
+      "samples_inside_wall": 0,
+      "cloud_rate_hz": 9.999999504829566,
+      "max_cloud_gap_s": 0.10056233406066895
+    },
+    "3": {
+      "odom_messages": 27841,
+      "cloud_messages": 2784,
+      "empty_clouds": 0,
+      "wrong_cloud_frames": 0,
+      "trajectories": 237,
+      "commands": 8474,
+      "points_min": 9870,
+      "points_max": 11634,
+      "path_m": 1.8179101965397078e+17,
+      "max_speed_mps": 1.5000000000000004,
+      "max_command_step_m": 1.8179101965397056e+17,
+      "position": [
+        -8.826361424051085e+16,
+        -1.5890103857403267e+17,
+        -2822971506475007.0
+      ],
+      "finish_received": false,
+      "min_wall_center_distance_m": 0.3328583575388244,
+      "samples_inside_wall": 0,
+      "cloud_rate_hz": 9.999999624767037,
+      "max_cloud_gap_s": 0.11000680923461914
+    }
+  },
+  "jobs": {
+    "sent": 665,
+    "received": 665
+  },
+  "min_swarm_separation_m": 1.015922705780475,
+  "note": "Perfect-drone kinematic simulation, not closed-loop dynamics. Wall distance is center-to-box distance at 10 Hz; no continuous swept-volume safety claim.",
+  "final_known_volume_m3": {
+    "0": 1819.1109619140625,
+    "1": 508.0899963378906,
+    "2": 1541.1629638671875,
+    "3": 1774.6710205078125
+  },
+  "raw_report": "results/Diff_Exploration/marsim/verification.json"
+}

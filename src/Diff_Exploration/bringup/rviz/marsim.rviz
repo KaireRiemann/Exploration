@@ -1,0 +1,91 @@
+Panels:
+- Class: rviz/Displays
+  Name: Displays
+Visualization Manager:
+  Global Options:
+    Fixed Frame: world
+    Frame Rate: 20
+    Background Color: 30; 30; 35
+  Displays:
+  - Class: rviz/Grid
+    Name: Grid
+    Enabled: true
+    Cell Size: 1
+    Plane: XY
+  - Class: rviz/MarkerArray
+    Name: Merged occupancy
+    Enabled: true
+    Marker Topic: /ground_node/block_map/voxvis
+  - Class: rviz/Path
+    Name: UAV 1 path
+    Enabled: true
+    Topic: /drone_1/perfect_drone/path
+    Color: 255; 70; 70
+    Line Style: Lines
+    Line Width: 0.04
+  - Class: rviz/Marker
+    Name: UAV 1
+    Enabled: true
+    Marker Topic: /drone_1/perfect_drone/robot
+  - Class: rviz/PointCloud2
+    Name: LiDAR 1
+    Enabled: true
+    Topic: /drone_1/cloud
+    Size (m): 0.04
+    Style: Points
+    Color Transformer: FlatColor
+    Color: 255; 70; 70
+    Decay Time: 0.1
+  - Class: rviz/Path
+    Name: UAV 2 path
+    Enabled: true
+    Topic: /drone_2/perfect_drone/path
+    Color: 40; 210; 100
+    Line Style: Lines
+    Line Width: 0.04
+  - Class: rviz/Marker
+    Name: UAV 2
+    Enabled: true
+    Marker Topic: /drone_2/perfect_drone/robot
+  - Class: rviz/PointCloud2
+    Name: LiDAR 2
+    Enabled: true
+    Topic: /drone_2/cloud
+    Size (m): 0.04
+    Style: Points
+    Color Transformer: FlatColor
+    Color: 40; 210; 100
+    Decay Time: 0.1
+  - Class: rviz/Path
+    Name: UAV 3 path
+    Enabled: true
+    Topic: /drone_3/perfect_drone/path
+    Color: 50; 130; 255
+    Line Style: Lines
+    Line Width: 0.04
+  - Class: rviz/Marker
+    Name: UAV 3
+    Enabled: true
+    Marker Topic: /drone_3/perfect_drone/robot
+  - Class: rviz/PointCloud2
+    Name: LiDAR 3
+    Enabled: true
+    Topic: /drone_3/cloud
+    Size (m): 0.04
+    Style: Points
+    Color Transformer: FlatColor
+    Color: 50; 130; 255
+    Decay Time: 0.1
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 48
+      Pitch: 1.3
+      Yaw: 0.0
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+Window Geometry:
+  Width: 1200
+  Height: 850

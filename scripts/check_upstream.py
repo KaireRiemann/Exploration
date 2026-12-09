@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify imported baseline, allowing only the documented README replacement."""
+"""Verify imported algorithms, reporting the single documented execution adapter."""
 from pathlib import Path
 import subprocess
 
@@ -9,7 +9,12 @@ def git(*args):
     return subprocess.check_output(['git', '-C', str(root), *args])
 files = git('ls-tree', '-r', '--name-only', '-z', baseline).decode().split('\0')
 checked, errors = 0, []
+adaptations = {'Trajectory/traj_exc/src/traj_exc_node.cpp':
+               'MARSIM start-in-hover option and odometry subscription; see patches/upstream-marsim-hover.patch'}
 for name in filter(None, files):
+    if name in adaptations:
+        print('Documented adaptation:', name, '-', adaptations[name])
+        continue
     target = root / 'src/Diff_Exploration' / name
     if name == 'README.md':
         target = root / 'docs/upstream/GVP-MREP.README.md'

@@ -1,0 +1,15 @@
+# Catkin-generated files at the workspace root.
+/build/
+/devel/
+/install/
+/logs/
+/results/
+/.catkin_tools/
+/.catkin_workspace
+/src/CMakeLists.txt
+
+# Local editor and Python cache files.
+/.vscode/
+/.idea/
+**/__pycache__/
+*.pyc
